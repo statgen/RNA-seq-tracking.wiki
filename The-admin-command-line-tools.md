@@ -3,11 +3,11 @@ The Omics data progress report has a set of backend command line tools that are 
  
 ## Permissions: 
 
-A whitelist of admin users is maintained in the config file that is located in `/var/www/config.php`. This is NOT the same whitelist of who are able to view all data. To grant permission to a new admin user, simply add his/her cluster username to the "OMICS_USER_WHITELIST" constant defined in the config file. 
+An array of the admin users is maintained in the config file that is located in `/var/www/config.php`. To grant permission to a new admin user, simply add his/her cluster username to the "OMICS_USER_USERS" constant defined in the config file. 
 
 ```
 //omics whitelist for the admin command line tools located in /var/www/omics/admin/
-define("OMICS_ADMIN_WHITELIST", serialize(
+define("OMICS_ADMIN_USERS", serialize(
   array (
     'kevinwli',
     'tblackw',
