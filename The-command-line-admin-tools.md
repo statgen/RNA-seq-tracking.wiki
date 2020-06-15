@@ -1,0 +1,55 @@
+The Omics data progress report has a set of backend command line tools that are located in `/var/www/omics/admin` directory, which provide a secure environment to process source data into the database. 
+
+ 
+## Permissions: 
+
+A whitelist of admin users is maintained in the config file that is located in `/var/www/config.php`. This is NOT the same whitelist of who are able to view all data. To grant permission to a new admin user, simply add his/her cluster username to the "OMICS_USER_WHITELIST" constant defined in the config file. 
+
+## Master list of source file
+
+In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below. This master file list is also playing an important role of tracking all data we processed. 
+
+Currently, the source file name convention are including `init` files and `metrics` files, which the `init` file will be processed into the `samples` table and the `metrics` file will be inserted into the `qc_metrics` table. A good file name examples are `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.    
+
+```
+ssh nhlbi.sph.umich.edu
+nhlbi: cd /var/www/omics/admin
+nhlbi:/var/www/omics/admin> php load_srcqueue.php -f "filename" -r "qc source" -d "qc date(yyyy-mm-dd) "
+```
+
+## Upload the source file 
+
+Once the source file info has been inserted into the master file list, upload the source file to the directory `/var/www/admin/src/` using either "Filezilla" client for locale files or command line tool "scp" to copy files across VMs.
+
+```
+nhlbi:/var/www/omics/admin>scp <file> <username>@<IP address or hostname>:<Destination>
+```
+
+## Process the source data 
+
+Once the file info is in the master file list (`file_queue` table), and the src file has been uploaded, then run the command 
+
+```
+nhlbi:/var/www/omics/admin> php load_metrics.php
+```
+
+If the script finds the files to process, it will output all file names and wait for confirmation before starts processing. Or it will output `No pending file has been found in the file_queue table!` if there is no pending data.  
+
+## Update QC summary data
+
+In order to speed up the performance when loading data into the front-end report, we use the pre-calculated figures stored in the database (`qc_attributes_mapper` table). When each time we load data into `qc_metrics` table, we need to also update the pre-calculated numbers by running 
+
+```
+nhlbi:/var/www/omics/admin>php update_qc_summary.php
+```
+
+TODO: We may want to setup a cronjob for this command  
+
+## Maintain the user whitelist
+
+Tom is now able to add new user into the whitelist by running 
+
+```
+nhlbi:/var/www/omics/admin> php whitelist_add.php {email_address} 
+```
+
