@@ -4,5 +4,5 @@ The goal of this web site is to provide a current view of data received by the I
 
 In this OMICS progress report, we use the following Javascript charting tools:
 
-HighCharts: A modern SVG-based, multi-platform charting library.
-Tabulator: The easy to use, fully featured, interactive table JavaScript library.
+* HighCharts: A modern SVG-based, multi-platform charting library.
+* Tabulator: The easy to use, fully featured, interactive table JavaScript library.
