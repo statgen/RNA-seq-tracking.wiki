@@ -17,11 +17,11 @@ define("OMICS_ADMIN_WHITELIST", serialize(
 );
 ```
 
-## Master list of source file
+## Master list of source files
 
 In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below. This master file list is also playing an important role of tracking all data we processed. 
 
-Currently, the source file name convention are including `init` files and `metrics` files, which the `init` file will be processed into the `samples` table and the `metrics` file will be inserted into the `qc_metrics` table. A good file name examples are `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.    
+Currently, the source file name convention are including `init` files and `metrics` files, which the `init` file will be processed into the `samples` table and the `metrics` file will be inserted into the `qc_metrics` table. A good file name examples are `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  The `lookup` data files are also available for some studies(datasets) but we are not using them as the data in the lookup files is subset of `init` files.   
 
 ```
 ssh nhlbi.sph.umich.edu
@@ -29,9 +29,9 @@ nhlbi: cd /var/www/omics/admin
 nhlbi:/var/www/omics/admin> php load_srcqueue.php -f "filename" -r "qc source" -d "qc date(yyyy-mm-dd) "
 ```
 
-## Upload the source file 
+## Upload the source file for processing
 
-Once the source file info has been inserted into the master file list, upload the source file to the directory `/var/www/admin/src/` using either "Filezilla" client for locale files or command line tool "scp" to copy files across VMs.
+Once the source file info has been inserted into the master file list, upload the source file to the directory `nhlbi:/var/www/admin/src/` using either "Filezilla" client for locale files or command line tool "scp" to copy files across VMs.
 
 ```
 nhlbi:/var/www/omics/admin>scp <file> <username>@<IP address or hostname>:<Destination>
