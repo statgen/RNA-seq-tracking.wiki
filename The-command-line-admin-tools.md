@@ -10,7 +10,8 @@ A whitelist of admin users is maintained in the config file that is located in `
 define("OMICS_ADMIN_WHITELIST", serialize(
   array (
     'kevinwli',
-    'tblackw'
+    'tblackw',
+    `albertvs`
   )
  )
 );
