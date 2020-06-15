@@ -11,7 +11,7 @@ define("OMICS_ADMIN_WHITELIST", serialize(
   array (
     'kevinwli',
     'tblackw',
-    `albertvs`
+    'albertvs'
   )
  )
 );
