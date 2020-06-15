@@ -5,6 +5,17 @@ The Omics data progress report has a set of backend command line tools that are 
 
 A whitelist of admin users is maintained in the config file that is located in `/var/www/config.php`. This is NOT the same whitelist of who are able to view all data. To grant permission to a new admin user, simply add his/her cluster username to the "OMICS_USER_WHITELIST" constant defined in the config file. 
 
+```
+//omics whitelist for the admin command line tools located in /var/www/omics/admin/
+define("OMICS_ADMIN_WHITELIST", serialize(
+  array (
+    'kevinwli',
+    'tblackw'
+  )
+ )
+);
+```
+
 ## Master list of source file
 
 In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below. This master file list is also playing an important role of tracking all data we processed. 
