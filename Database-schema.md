@@ -1,7 +1,6 @@
 Here is the base schema of the database:
 
 ```
-DROP TABLE IF EXISTS `file_queue`;
 CREATE TABLE `file_queue` (
   `id` INT(4) NOT NULL AUTO_INCREMENT,
   `filename` VARCHAR(255) NOT NULL,
@@ -15,8 +14,6 @@ CREATE TABLE `file_queue` (
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
-
-DROP TABLE IF EXISTS `samples`;
 CREATE TABLE `samples` (
   `id` VARCHAR(64) NOT NULL,
   `study_id` VARCHAR(128) NOT NULL,
@@ -29,9 +26,6 @@ CREATE TABLE `samples` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-
-
-DROP TABLE IF EXISTS `qc_attributes_mapper`;
 CREATE TABLE `qc_attributes_mapper` (
   `id` INT(5) NOT NULL AUTO_INCREMENT,
   `field_name` VARCHAR(64) NOT NULL,
@@ -51,93 +45,6 @@ CREATE TABLE `qc_attributes_mapper` (
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
-INSERT INTO `qc_attributes_mapper` (`id`, `full_attribute`, `field_name`) VALUES
-(1, "Sample", "sample_id"),
-(2, "Mapping Rate", "mapping_rate"),
-(3, "Unique Rate of Mapped", "unique_rate_of_mapped"),
-(4, "Duplicate Rate of Mapped", "dupli_rate_mapped"),
-(5, "Duplicate Rate of Mapped, excluding Globins", "dupli_rate_no_globins"),
-(6, "Base Mismatch", "base_mismatch"),
-(7, "End 1 Mapping Rate", "end_1_mapping_rate"),
-(8, "End 2 Mapping Rate", "end_2_mapping_rate"),
-(9, "End 1 Mismatch Rate", "end_1_mismatch_rate"),
-(10, "End 2 Mismatch Rate", "end_2_mismatch_rate"),
-(11, "Expression Profiling Efficiency", "expression_profiling_efficiency"),
-(12, "High Quality Rate", "high_quality_rate"),
-(13, "Exonic Rate", "exonic_rate"),
-(14, "Intronic Rate", "intronic_rate"),
-(15, "Intergenic Rate", "intergenic_rate"),
-(16, "Intragenic Rate", "intragenic_rate"),
-(17, "Ambiguous Alignment Rate", "ambiguous_alignment_rate"),
-(18, "High Quality Exonic Rate", "high_quality_exonic_rate"),
-(19, "High Quality Intronic Rate", "high_quality_intronic_rate"),
-(20, "High Quality Intergenic Rate", "high_quality_intergenic_rate"),
-(21, "High Quality Intragenic Rate", "high_quality_intragenic_rate"),
-(22, "High Quality Ambiguous Alignment Rate", "high_quality_ambiguous_alignment_rate"),
-(23, "Discard Rate", "discard_rate"),
-(24, "rRNA Rate", "rrna_rate"),
-(25, "Chimeric Alignment Rate", "chimeric_alignment_rate"),
-(26, "End 1 Sense Rate", "end_1_sense_rate"),
-(27, "End 2 Sense Rate", "end_2_sense_rate"),
-(28, "Avg. Splits per Read", "avg_splits_per_read"),
-(29, "Alternative Alignments", "alter_alignments"),
-(30, "Chimeric Reads", "chimeric_reads"),
-(31, "Duplicate Reads", "duplicate_reads"),
-(32, "End 1 Antisense", "end_1_antisense"),
-(33, "End 2 Antisense", "end_2_antisense"),
-(34, "End 1 Bases", "end_1_bases"),
-(35, "End 2 Bases", "end_2_bases"),
-(36, "End 1 Mapped Reads", "end_1_mapped_reads"),
-(37, "End 2 Mapped Reads", "end_2_mapped_reads"),
-(38, "End 1 Mismatches", "end_1_mismatches"),
-(39, "End 2 Mismatches", "end_2_mismatches"),
-(40, "End 1 Sense", "end_1_sense"),
-(41, "End 2 Sense", "end_2_sense"),
-(42, "Exonic Reads", "exonic_reads"),
-(43, "Failed Vendor QC", "failed_vendor_qc"),
-(44, "High Quality Reads", "high_quality_reads"),
-(45, "Intergenic Reads", "intergenic_reads"),
-(46, "Intragenic Reads", "intragenic_reads"),
-(47, "Ambiguous Reads", "ambiguous_reads"),
-(48, "Intronic Reads", "intronic_reads"),
-(49, "Low Mapping Quality", "low_mapping_quality"),
-(50, "Low Quality Reads", "low_quality_reads"),
-(51, "Mapped Duplicate Reads", "mapped_duplicate_reads"),
-(52, "Mapped Reads", "mapped_reads"),
-(53, "Mapped Unique Reads", "mapped_unique_reads"),
-(54, "Mismatched Bases", "mismatched_bases"),
-(55, "Non-Globin Reads", "non_globin_reads"),
-(56, "Non-Globin Duplicate Reads", "non_globin_duplicate_reads"),
-(57, "Reads excluded from exon counts", "reads_excluded_from_exon_counts"),
-(58, "Reads used for Intron\/Exon counts", "reads_used_for_intron_exon_counts"),
-(59, "rRNA Reads", "rrna_reads"),
-(60, "Total Bases", "total_bases"),
-(61, "Total Mapped Pairs", "total_mapped_pairs"),
-(62, "Total Reads", "total_reads"),
-(63, "Unique Mapping, Vendor QC Passed Reads", "unique_mapping_vendor_qc_passed_reads"),
-(64, "Unpaired Reads", "unpaired_reads"),
-(65, "Read Length", "read_length"),
-(66, "Genes Detected", "genes_detected"),
-(67, "Estimated Library Complexity", "estimated_library_complexity"),
-(68, "Genes used in 3' bias", "genes_used_in_3_bias"),
-(69, "Mean 3' bias", "mean_3_bias"),
-(70, "Median 3' bias", "median_3_bias"),
-(71, "3' bias Std", "3_bias_std"),
-(72, "3' bias MAD_Std", "3_bias_mad_std"),
-(73, "3' Bias, 25th Percentile", "3_bias_25th_percentile"),
-(74, "3' Bias, 75th Percentile", "3_bias_75th_percentile"),
-(75, "Average Fragment Length", "average_fragment_length"),
-(76, "Fragment Length Median", "fragment_length_median"),
-(77, "Fragment Length Std", "fragment_length_std"),
-(78, "Fragment Length MAD_Std", "fragment_length_mad_std"),
-(79, "Median of Avg Transcript Coverage", "median_of_avg_transcript_coverage"),
-(80, "Median of Transcript Coverage Std", "median_of_transcript_coverage_std"),
-(81, "Median of Transcript Coverage CV", "median_of_transcript_coverage_cv"),
-(82, "Median Exon CV", "median_exon_cv"),
-(83, "Exon CV MAD", "exon_cv_mad");
-
-
-DROP TABLE IF EXISTS `qc_metrics`;
 CREATE TABLE `qc_metrics` (
   `sample_id` VARCHAR(64) NOT NULL,
   `file_queue_id` INT(4) NULL DEFAULT NULL,
@@ -227,8 +134,6 @@ CREATE TABLE `qc_metrics` (
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
-
-DROP TABLE IF EXISTS `datasets`;
 CREATE TABLE `datasets` (
   `id` VARCHAR(255) NOT NULL,
   `desc` VARCHAR(255) NULL,
@@ -246,7 +151,6 @@ CREATE TABLE `datasets` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-DROP TABLE IF EXISTS `studies`;
 CREATE TABLE `studies` (
   `id` VARCHAR(128) NOT NULL,
   `center_id` INT(3) NOT NULL,
