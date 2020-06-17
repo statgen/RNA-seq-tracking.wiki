@@ -11,12 +11,16 @@ define('RNASEQ_DB_PASSWORD',    'xxxxxxx');
 define('RNASEQ_DB_NAME',        'rna_seq');
 ```
 
+
 * Google login (Do not modify Google cient ID and secret)
+
 ```
 define('REDIRECT_URI_OMICS', 'http://nhlbi.sph.umich.edu/omics');
 ```
 
+
 * User whitelist in an array to run admin tools
+
 ```
 define("OMICS_ADMIN_USERS", serialize(
   array (
