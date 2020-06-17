@@ -47,7 +47,7 @@ Here is the base schema of the database:
   UNIQUE INDEX `description_UNIQUE` (`full_attribute` ASC))
 ```
 
-* **qc_metrics** tables: This table holds QC values for all 83 available QC measures for each sample. 
+* **qc_metrics** tables: This table holds QC values for all 83 available QC measures for each sample. New qc measure will need to be added to the columns when become available. 
 
 ```
   `sample_id` VARCHAR(64) NOT NULL,
