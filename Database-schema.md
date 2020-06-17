@@ -1,7 +1,7 @@
 Here is the base schema of the database:
 
+* **file_queue** table : record each source data file we have received and processed. 
 ```
-CREATE TABLE `file_queue` (
   `id` INT(4) NOT NULL AUTO_INCREMENT,
   `filename` VARCHAR(255) NOT NULL,
   `qc_source` VARCHAR(128),
@@ -11,10 +11,11 @@ CREATE TABLE `file_queue` (
   `processed_at` TIMESTAMP NULL,
   PRIMARY KEY (`id`),
   UNIQUE INDEX `file_name_UNIQUE` (`filename` ASC))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8;
+```
 
-CREATE TABLE `samples` (
+* **samples** table: store samples' information 
+
+```
   `id` VARCHAR(64) NOT NULL,
   `study_id` VARCHAR(128) NOT NULL,
   `dataset_id` VARCHAR(255) NOT NULL,
@@ -24,7 +25,7 @@ CREATE TABLE `samples` (
   `good_faith_approved` VARCHAR(8) NULL DEFAULT NULL,  
   `tissue_type` VARCHAR(128) NULL DEFAULT NULL,  
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
 
 CREATE TABLE `qc_attributes_mapper` (
   `id` INT(5) NOT NULL AUTO_INCREMENT,
