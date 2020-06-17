@@ -19,7 +19,7 @@ define('REDIRECT_URI_OMICS', 'http://nhlbi.sph.umich.edu/omics');
 ```
 
 
-* User whitelist in an array to run admin tools
+* User whitelist to run admin tools
 
 ```
 define("OMICS_ADMIN_USERS", serialize(
