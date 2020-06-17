@@ -1,6 +1,6 @@
 Here is the base schema of the database:
 
-* **file_queue** table : record each source data file we have received and processed. 
+* **file_queue** table records each source data file we have received and processed. 
 ```
   `id` INT(4) NOT NULL AUTO_INCREMENT,
   `filename` VARCHAR(255) NOT NULL,
@@ -13,7 +13,7 @@ Here is the base schema of the database:
   UNIQUE INDEX `file_name_UNIQUE` (`filename` ASC))
 ```
 
-* **samples** table: store samples' information 
+* **samples** table stores samples' information 
 
 ```
   `id` VARCHAR(64) NOT NULL,
@@ -27,7 +27,9 @@ Here is the base schema of the database:
   PRIMARY KEY (`id`)
 ```
 
-CREATE TABLE `qc_attributes_mapper` (
+* **qc_attributes_mapper** table contains all QC measures, which match the columns in the QC metrics table. There are  currently 83 QC measures (including 4 empty ones). New QC measures will be inserted in this table if more coming. This table also holds the pre-calculated summaries. 
+
+```   
   `id` INT(5) NOT NULL AUTO_INCREMENT,
   `field_name` VARCHAR(64) NOT NULL,
   `full_attribute` VARCHAR(255) NOT NULL,
@@ -43,10 +45,11 @@ CREATE TABLE `qc_attributes_mapper` (
   PRIMARY KEY (`id`),
   UNIQUE INDEX `extract_key_UNIQUE` (`field_name` ASC),
   UNIQUE INDEX `description_UNIQUE` (`full_attribute` ASC))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8;
+```
 
-CREATE TABLE `qc_metrics` (
+* **qc_metrics** tables: This table holds QC values for all 83 available QC measures for each sample. 
+
+```
   `sample_id` VARCHAR(64) NOT NULL,
   `file_queue_id` INT(4) NULL DEFAULT NULL,
   `mapping_rate` FLOAT NULL DEFAULT NULL,
@@ -132,10 +135,11 @@ CREATE TABLE `qc_metrics` (
   `median_exon_cv` FLOAT NULL DEFAULT NULL,
   `exon_cv_mad` FLOAT NULL DEFAULT NULL,  
   PRIMARY KEY (`sample_id`))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8;
+```
 
-CREATE TABLE `datasets` (
+* **datasets** table holds information of each dataset
+
+```
   `id` VARCHAR(255) NOT NULL,
   `desc` VARCHAR(255) NULL,
   `center_id` INT(3) NOT NULL,
@@ -150,9 +154,11 @@ CREATE TABLE `datasets` (
   `dbgap_okey` INT(1) NULL,
   `dbgap_submit_date` DATETIME NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
 
-CREATE TABLE `studies` (
+* **studies** table holds information of each study
+
+```
   `id` VARCHAR(128) NOT NULL,
   `center_id` INT(3) NOT NULL,
   `pi` VARCHAR(64) NULL,
@@ -160,17 +166,15 @@ CREATE TABLE `studies` (
   `downloader` VARCHAR(255) NULL,
   `alt_downloader` VARCHAR(255) NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
 
+* **centers** table holds information of each center
 
-DROP TABLE IF EXISTS `centers`;
-CREATE TABLE `centers` (
+```
   `id` int(3) NOT NULL AUTO_INCREMENT,
   `name` varchar(16) NOT NULL,
   `desc` varchar(96) DEFAULT NULL,
   `designdesc` text,
   `datatype` varchar(64) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
 ```
