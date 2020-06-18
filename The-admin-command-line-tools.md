@@ -27,7 +27,7 @@ nhlbi: cd /var/www/omics/admin
 nhlbi:/var/www/omics/admin> php load_srcqueue.php -f "filename" -r "qc source" -d "qc date(yyyy-mm-dd) "
 ```
 
-Currently, we are following the file name conventions, which include `init` files and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file name examples look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  The `lookup` data files are also available for some studies(datasets) but we are not using them as the data in the lookup files is subset of `init` files.   
+**Please note**: we are currently following the file name convention, which includes `init` files and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file name examples look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  The `lookup` data files are also available for some studies(datasets) but we are not using them as the data in the lookup files is subset of `init` files.   
 
 
 ## Upload the source file for processing
