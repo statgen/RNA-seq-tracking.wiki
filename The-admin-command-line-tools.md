@@ -29,6 +29,7 @@ nhlbi:/var/www/omics/admin> php add_filequeue.php -f "filename" -s "qc source" -
 
 **Please note**: we are currently following the file naming convention, which includes `init` and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file names should look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  
 For the `qc_source`, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
+
 Some studies (datasets) also have `lookup` files but we do not read them, since the same information is contained in the `init` files. 
 
 ## Upload the source file for processing
