@@ -32,7 +32,7 @@ Currently, we are following the file name conventions, which include `init` file
 
 ## Upload the source file for processing
 
-Once the source file info has been inserted into the master file list, upload the source file to the directory `nhlbi:/var/www/admin/src/` using either "Filezilla" client for locale files or command line tool "scp" to copy files across VMs.
+Once the source file info has been inserted into the master file list, upload the source file to the directory `nhlbi:/var/www/admin/src/` using either "Filezilla" client for local files or command line tool "scp" to copy files across VMs.
 
 ```
 nhlbi:/var/www/omics/admin>scp <file> <username>@<IP address or hostname>:<Destination>
