@@ -27,7 +27,7 @@ Here is the base schema of the database:
   PRIMARY KEY (`id`)
 ```
 
-* **qc_attributes_mapper** table contains all QC measures, which match the columns in the **qc_metrics** table. There are  currently 83 QC measures (including 4 empty ones). New QC measures will be inserted in this table when become available. This table also holds the pre-calculated summary data. 
+* **qc_attributes_mapper** table contains all QC measures, which match the columns in the **qc_metrics** table. There are  currently 83 QC measures (including 4 empty ones). New QC measures will be inserted in this table **as a row** when become available. This table also holds the pre-calculated summary data. 
 
 ```   
   `id` INT(5) NOT NULL AUTO_INCREMENT,
@@ -47,7 +47,7 @@ Here is the base schema of the database:
   UNIQUE INDEX `description_UNIQUE` (`full_attribute` ASC))
 ```
 
-* **qc_metrics** tables: This table holds QC values for all 83 available QC measures of each sample. New qc measure will need to be added to the columns when become available. 
+* **qc_metrics** tables: This table holds QC values for all 83 available QC measures of each sample. Again new qc measure will need to be added **as a new columns** when become available. 
 
 ```
   `sample_id` VARCHAR(64) NOT NULL,
