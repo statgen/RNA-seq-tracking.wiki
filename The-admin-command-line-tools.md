@@ -24,7 +24,7 @@ In order to process the source data into the database, the first step is to inse
 ```
 ssh nhlbi.sph.umich.edu
 nhlbi: cd /var/www/omics/admin
-nhlbi:/var/www/omics/admin> php load_srcqueue.php -f "filename" -r "qc source" -d "qc date(yyyy-mm-dd) "
+nhlbi:/var/www/omics/admin> php add_filequeue.php -f "filename" -s "qc source" -d "qc date(yyyy-mm-dd) "
 ```
 
 **Please note**: we are currently following the file name convention, which includes `init` files and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file name examples look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  The `lookup` data files are also available for some studies(datasets) but we are not using them as the data in the lookup files is subset of `init` files.   
