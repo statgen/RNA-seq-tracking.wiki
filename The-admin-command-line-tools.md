@@ -17,7 +17,7 @@ define("OMICS_ADMIN_USERS", serialize(
 );
 ```
 
-## Master list of source files
+## The master list of source files
 
 In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below. This master file list is also playing an important role of tracking all data we processed. 
 
