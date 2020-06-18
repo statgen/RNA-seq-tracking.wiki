@@ -48,6 +48,7 @@ Here is the base schema of the database:
 ```
 
 * **qc_metrics** tables: This table holds QC values for all 83 available QC measures of each sample. Again new qc measure will need to be added **as a new columns** when become available. 
+Please Note: The column name must match the corresponding `field_name` in **qc_attributes_mapper** table.  
 
 ```
   `sample_id` VARCHAR(64) NOT NULL,
