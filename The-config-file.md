@@ -1,6 +1,6 @@
-The OMICS progress report shares the config file with whole genome, which is located in "/var/www/config.php". 
+The OMICS progress report shares the same config file with the Whole genome report, which is located in "/var/www/config.php". 
 
-Three sections are being defined in the config file:
+Three sections are being defined in the config file for the OMICS data:
 
 * MySQL database server
 ```
@@ -12,14 +12,14 @@ define('RNASEQ_DB_NAME',        'rna_seq');
 ```
 
 
-* Google login (Do not modify Google cient ID and secret)
+* Google login (Do not modify Google client ID and secret)
 
 ```
 define('REDIRECT_URI_OMICS', 'http://nhlbi.sph.umich.edu/omics');
 ```
 
 
-* User whitelist to run admin tools
+* The admin users who are allowed to run the admin CLI tools
 
 ```
 define("OMICS_ADMIN_USERS", serialize(
