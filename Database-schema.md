@@ -27,7 +27,7 @@ Here is the base schema of the database:
   PRIMARY KEY (`id`)
 ```
 
-* **qc_attributes_mapper** table contains all QC measures, which match the columns in the QC metrics table. There are  currently 83 QC measures (including 4 empty ones). New QC measures will be inserted in this table if more coming. This table also holds the pre-calculated summaries. 
+* **qc_attributes_mapper** table contains all QC measures, which match the columns in the **qc_metrics** table. There are  currently 83 QC measures (including 4 empty ones). New QC measures will be inserted in this table when become available. This table also holds the pre-calculated summary data. 
 
 ```   
   `id` INT(5) NOT NULL AUTO_INCREMENT,
@@ -47,7 +47,7 @@ Here is the base schema of the database:
   UNIQUE INDEX `description_UNIQUE` (`full_attribute` ASC))
 ```
 
-* **qc_metrics** tables: This table holds QC values for all 83 available QC measures for each sample. New qc measure will need to be added to the columns when become available. 
+* **qc_metrics** tables: This table holds QC values for all 83 available QC measures of each sample. New qc measure will need to be added to the columns when become available. 
 
 ```
   `sample_id` VARCHAR(64) NOT NULL,
@@ -137,7 +137,7 @@ Here is the base schema of the database:
   PRIMARY KEY (`sample_id`))
 ```
 
-* **datasets** table holds information of each dataset
+* **datasets** table holds information of each dataset. (However we currently do not have any data yet in this table). 
 
 ```
   `id` VARCHAR(255) NOT NULL,
@@ -156,7 +156,7 @@ Here is the base schema of the database:
   PRIMARY KEY (`id`)
 ```
 
-* **studies** table holds information of each study
+* **studies** table holds information of each study. (However we currently do not have any data yet in this table). 
 
 ```
   `id` VARCHAR(128) NOT NULL,
@@ -168,7 +168,7 @@ Here is the base schema of the database:
   PRIMARY KEY (`id`)
 ```
 
-* **centers** table holds information of each center
+* **centers** table holds information of each center. (However we currently do not have any data yet in this table). 
 
 ```
   `id` int(3) NOT NULL AUTO_INCREMENT,
