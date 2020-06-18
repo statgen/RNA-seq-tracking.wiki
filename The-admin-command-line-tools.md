@@ -45,7 +45,7 @@ Once the file info is in the master file list (`file_queue` table), and the src 
 nhlbi:/var/www/omics/admin> php load_metrics.php
 ```
 
-The script will automatically scan the `file_queue` table and the source file directory, and then outputs pending file(s) name for confirmation before starts processing. Or it will alert `No pending file has been found in the file_queue table!` if no pending data found.  
+The script will automatically scan the `file_queue` table and the source file directory, and then output each pending file(s) name for confirmation before it starts processing. Or it will alert `No pending file has been found in the file_queue table!` if no pending data found.  
 
 ## Update QC summary data
 
