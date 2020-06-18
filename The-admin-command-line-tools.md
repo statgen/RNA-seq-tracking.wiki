@@ -21,13 +21,14 @@ define("OMICS_ADMIN_USERS", serialize(
 
 In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below. This master file list is also playing an important role of tracking all data we processed. 
 
-Currently, the source file name convention are including `init` files and `metrics` files, which the `init` file will be processed into the `samples` table and the `metrics` file will be inserted into the `qc_metrics` table. A good file name examples are `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  The `lookup` data files are also available for some studies(datasets) but we are not using them as the data in the lookup files is subset of `init` files.   
-
 ```
 ssh nhlbi.sph.umich.edu
 nhlbi: cd /var/www/omics/admin
 nhlbi:/var/www/omics/admin> php load_srcqueue.php -f "filename" -r "qc source" -d "qc date(yyyy-mm-dd) "
 ```
+
+Currently, we are following the file name conventions, which include `init` files and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file name examples look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  The `lookup` data files are also available for some studies(datasets) but we are not using them as the data in the lookup files is subset of `init` files.   
+
 
 ## Upload the source file for processing
 
