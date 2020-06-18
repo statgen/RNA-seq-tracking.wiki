@@ -59,7 +59,7 @@ TODO: We may want to setup a cronjob for this command
 
 ## Maintain the user whitelist
 
-Tom is now able to add new user into the whitelist by running 
+The whole genome and OMICS progress reports are sharing the same user whitelist. This whitelist used to be maintained by Kevin only but now Tom is able to add new user into the whitelist as well by running 
 
 ```
 nhlbi:/var/www/omics/admin> php whitelist_add.php {email_address} 
