@@ -9,9 +9,9 @@ An array of the admin users is maintained in the config file that is located in 
 //omics whitelist for the admin command line tools located in /var/www/omics/admin/
 define("OMICS_ADMIN_USERS", serialize(
   array (
-    'kevinwli',
-    'tblackw',
-    'albertvs'
+    'username1', //eg. kevinwli
+    'username2',
+    'username3'
   )
  )
 );
@@ -19,7 +19,7 @@ define("OMICS_ADMIN_USERS", serialize(
 
 ## The master list of source files
 
-In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below. This master file list is also playing an important role of tracking all data we processed. 
+In order to process the source data into the database, the first step is to insert the file info into the master file list (`file_queue` table) using the command below. This master file list is also playing an important role of tracking all data we processed. 
 
 ```
 ssh nhlbi.sph.umich.edu
@@ -29,20 +29,20 @@ nhlbi:/var/www/omics/admin> php add_filequeue.php -f "filename" -s "qc source" -
 
 **Please note**: 
 * We are currently following the file naming convention, which includes `init` and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file names should look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  
-* For the `qc_source`, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
+* The `qc_source` field is a free text description of the source of the QC information in each file, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
 * Some studies (datasets) also have `lookup` files but we do not read them, since the same information is contained in the `init` files. 
 
 ## Upload the source file for processing
 
-Once the source file info has been inserted into the master file list, upload the source file to the directory `nhlbi:/var/www/admin/src/` using either "Filezilla" client for local files or command line tool "scp" to copy files across VMs.
+Once the source file(s) info has been inserted into the master file list, upload the source file(s) to the directory `nhlbi:/var/www/admin/src/` for processing. Either use the command line tool `scp` below to copy files across the vms or `Filezilla`, a GUI client to upload files from local machine.
 
 ```
-nhlbi:/var/www/omics/admin>scp <file> <username>@<IP address or hostname>:<Destination>
+nhlbi:/var/www/omics/admin>scp <username>@<hostname>:<Path-To-Destination>/<filename> src/
 ```
 
 ## Process the source data 
 
-Once the file info is in the master file list (`file_queue` table), and the src file has been uploaded, then run the command 
+Once the file info is in the master file list (`file_queue` table), and the source files have been uploaded, then run the command 
 
 ```
 nhlbi:/var/www/omics/admin> php load_metrics.php
@@ -62,9 +62,9 @@ TODO: We may want to setup a cronjob for this command
 
 ## Maintain the user whitelist
 
-The whole genome and OMICS progress reports are sharing the same user whitelist. This whitelist used to be maintained by Kevin only but now Tom is able to add new user into the whitelist as well by running 
+The Whole Genome and OMICS progress reports are sharing the same users whitelist. This whitelist used to be maintained by Kevin only but now Tom is able to add new user into the whitelist as well by running 
 
 ```
-nhlbi:/var/www/omics/admin> php whitelist_add.php {email_address} 
+nhlbi:/var/www/omics/admin> php whitelist_add.php {user_email} 
 ```
 
