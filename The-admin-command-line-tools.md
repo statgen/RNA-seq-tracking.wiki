@@ -67,7 +67,7 @@ The file has been successfully removed!
 ```
 
 * **More note**: 
-1. We are currently following the file naming convention, which includes `init` and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file names should look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  
+1. The `field name` convention should currently includes either `init` or `metrics`. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file names should look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  
 2. The `qc_source` field is a free text description of the source of the QC information in each file, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
 3. Some studies (datasets) also have `lookup` files but we do not read them, since the same information is contained in the `init` files. 
 
@@ -89,21 +89,47 @@ nhlbi:/var/www/omics/admin> php load_metrics.php
 
 The script will automatically scan the `file_queue` table and the source file directory, and then output each pending file(s) name for confirmation before it starts processing. Or it will alert `No pending file has been found in the file_queue table!` if no pending data found.  
 
-## Update QC summary data
+## Pre-calculate or update QC summary data
 
-In order to speed up the performance when loading data into the front-end report, we use the pre-calculated figures stored in the database (`qc_attributes_mapper` table). When each time we load data into `qc_metrics` table, we need to also update the pre-calculated numbers by running 
+In order to speed up the performance when loading data into the front-end report, we use the pre-calculated figures stored in the database (`qc_attributes_mapper` table). When each time we load new data into `qc_metrics` table, we need to also update the pre-calculated numbers by running 
 
 ```
 nhlbi:/var/www/omics/admin>php update_qc_summary.php
 ```
 
-TODO: We may want to setup a cronjob for this command  
+Note: We can also setup a cronjob for this command whenever needed.   
 
 ## Maintain the user whitelist
 
-The Whole Genome and OMICS progress reports are sharing the same users whitelist. This whitelist used to be maintained by Kevin only but now Tom is able to add new user into the whitelist as well by running 
+The Whole Genome and OMICS progress reports are sharing the same users whitelist. This whitelist used to be maintained by Kevin only but now the command is available for other admin users as well by running 
+
+* **The tool usage/options**
 
 ```
-nhlbi:/var/www/omics/admin> php whitelist_add.php {user_email} 
+nhlbi: /var/www/omics/admin> php user_whitelist.php --help
+
+Usage:
+  command [options] [arguments]
+Options:
+  -h, --help            Display this help message
+  -a, --add             Insert a new user email into the whitelist
+  -f, --find            Find whether an email exists in the whilelist
+  -r, --remove          Remove an email from the whitelist
+Example commands:
+  php user_whitelist.php --add {email}
+  php user_whitelist.php --find {email}
+  php user_whitelist.php -r {email}
 ```
 
+* **Command examples**
+```
+nhlbi:/var/www/omics/admin> php user_whitelist --add {user_email} 
+```
+
+```
+nhlbi:/var/www/omics/admin> php user_whitelist --remove {user_email} 
+```
+
+```
+nhlbi:/var/www/omics/admin> php user_whitelist --find {user_email} 
+```
