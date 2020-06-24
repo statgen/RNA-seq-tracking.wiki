@@ -67,9 +67,9 @@ The file has been successfully removed!
 ```
 
 * **Please note**: 
->We are currently following the file naming convention, which includes `init` and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file names should look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  
->The `qc_source` field is a free text description of the source of the QC information in each file, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
->Some studies (datasets) also have `lookup` files but we do not read them, since the same information is contained in the `init` files. 
+**We are currently following the file naming convention, which includes `init` and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file names should look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  
+**The `qc_source` field is a free text description of the source of the QC information in each file, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
+**Some studies (datasets) also have `lookup` files but we do not read them, since the same information is contained in the `init` files. 
 
 ## Upload the source file for processing
 
