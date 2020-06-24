@@ -1,5 +1,11 @@
+## Location
+
 The Omics data progress report has a set of backend command line tools that are located in `nhlbi:/var/www/omics/admin` directory, which provide a secure environment to process source data into the database. 
 
+```
+ssh nhlbi.sph.umich.edu
+nhlbi: cd /var/www/omics/admin
+```
  
 ## Permissions: 
 
@@ -19,12 +25,23 @@ define("OMICS_ADMIN_USERS", serialize(
 
 ## The master list of source files
 
-In order to process the source data into the database, the first step is to insert the file info into the master file list (`file_queue` table) using the command below. This master file list is also playing an important role of tracking all data we processed. 
+Also called **`file_queue`** table, which plays an important role of tracking all data we processed. In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below
 
+### ask for help
 ```
-ssh nhlbi.sph.umich.edu
-nhlbi: cd /var/www/omics/admin
-nhlbi:/var/www/omics/admin> php add_filequeue.php -f "filename" -s "qc source" -d "qc date(yyyy-mm-dd) "
+nhlbi:/var/www/omics/admin> php filequeue.php --help
+
+Usage:
+  command [options] [arguments]
+Options:
+  -h, --help            Display this help message
+  -l, --list            List available files in the file queue
+  -a, --add             Insert a new file into the file queue table
+  -d, --delete          Romove a existing file from the file queue table
+Example commands:
+  php filequeue.php --add "filename" "qc source" "yyyy-mm-dd(date)"
+  php filequeue.php --delete "filename"
+  php filequeue.php -l
 ```
 
 **Please note**: 
