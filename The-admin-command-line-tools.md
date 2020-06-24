@@ -25,7 +25,7 @@ define("OMICS_ADMIN_USERS", serialize(
 
 ## The master list of source files
 
-Also called **`file_queue`** table, which plays an important role of tracking all data we processed. In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below
+A list of the source files is maintained in the **`file_queue`** table, which plays an important role of tracking all data we processed. In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below
 
 * **The `filequeue` tool usage**
 ```
