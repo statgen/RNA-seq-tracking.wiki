@@ -27,7 +27,7 @@ define("OMICS_ADMIN_USERS", serialize(
 
 Also called **`file_queue`** table, which plays an important role of tracking all data we processed. In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below
 
-### ask for help
+* The `filequeue` tool usage
 ```
 nhlbi:/var/www/omics/admin> php filequeue.php --help
 
@@ -42,6 +42,26 @@ Example commands:
   php filequeue.php --add "filename" "qc source" "yyyy-mm-dd(date)"
   php filequeue.php --delete "filename"
   php filequeue.php -l
+```
+
+* To insert a new file
+```
+nhlbi > php filequeue.php --add "a_test.init.tsv" "UW.RNASeQC.v2.3.4" "2020-05-12"
+
+New record created successfully for the 'a_test.init.tsv'!
+```
+
+* List all existing files in the file queue
+```
+filename        qc_source       qc_date
+a_test.init.tsv UW.RNASeQC.v2.3.4       2020-05-12 00:00:00
+```
+
+* To remove a file 
+```
+nhlbi > php filequeue.php --delete a_test.init.tsv
+
+The file has been successfully removed!
 ```
 
 **Please note**: 
