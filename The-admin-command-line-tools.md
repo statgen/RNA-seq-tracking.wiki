@@ -27,7 +27,7 @@ define("OMICS_ADMIN_USERS", serialize(
 
 Also called **`file_queue`** table, which plays an important role of tracking all data we processed. In order to process the source data into the database, the first step is to insert the file info into the master file list using the command below
 
-* The `filequeue` tool usage
+* **The `filequeue` tool usage**
 ```
 nhlbi:/var/www/omics/admin> php filequeue.php --help
 
@@ -44,30 +44,32 @@ Example commands:
   php filequeue.php -l
 ```
 
-* To insert a new file
+* **To insert a new file**
 ```
-nhlbi > php filequeue.php --add "a_test.init.tsv" "UW.RNASeQC.v2.3.4" "2020-05-12"
+nhlbi:/var/www/omics/admin> php filequeue.php --add "a_test.init.tsv" "UW.RNASeQC.v2.3.4" "2020-05-12"
 
 New record created successfully for the 'a_test.init.tsv'!
 ```
 
-* List all existing files in the file queue
+* **To list all existing files in the file queue**
 ```
+nhlbi:/var/www/omics/admin> php filequeue.php --list
+
 filename        qc_source       qc_date
 a_test.init.tsv UW.RNASeQC.v2.3.4       2020-05-12 00:00:00
 ```
 
-* To remove a file 
+* **To remove a file** 
 ```
-nhlbi > php filequeue.php --delete a_test.init.tsv
+nhlbi:/var/www/omics/admin> php filequeue.php --delete a_test.init.tsv
 
 The file has been successfully removed!
 ```
 
-**Please note**: 
-* We are currently following the file naming convention, which includes `init` and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file names should look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  
-* The `qc_source` field is a free text description of the source of the QC information in each file, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
-* Some studies (datasets) also have `lookup` files but we do not read them, since the same information is contained in the `init` files. 
+* **Please note**: 
+>We are currently following the file naming convention, which includes `init` and `metrics` files. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file names should look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  
+>The `qc_source` field is a free text description of the source of the QC information in each file, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
+>Some studies (datasets) also have `lookup` files but we do not read them, since the same information is contained in the `init` files. 
 
 ## Upload the source file for processing
 
