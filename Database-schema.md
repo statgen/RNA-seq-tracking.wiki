@@ -138,44 +138,18 @@ Please Note: The column name must match the corresponding `field_name` in **qc_a
   PRIMARY KEY (`sample_id`))
 ```
 
-* **datasets** table holds information of each dataset. (However we currently do not have any data yet in this table). 
 
-```
-  `id` VARCHAR(255) NOT NULL,
-  `desc` VARCHAR(255) NULL,
-  `center_id` INT(3) NOT NULL,
-  `arrive_date` DATETIME NOT NULL,
-  `init_location` VARCHAR(255) NULL,
-  `backup_location` VARCHAR(255) NULL,
-  `globus_location` VARCHAR(255) NULL,
-  `release_status` VARCHAR(45) NULL,
-  `exchange_area_status` VARCHAR(45) NULL,
-  `study_release_date` DATETIME NULL,
-  `study_release_method` VARCHAR(45) NULL,
-  `dbgap_okey` INT(1) NULL,
-  `dbgap_submit_date` DATETIME NULL,
-  PRIMARY KEY (`id`)
-```
 
-* **studies** table holds information of each study. (However we currently do not have any data yet in this table). 
-
-```
-  `id` VARCHAR(128) NOT NULL,
-  `center_id` INT(3) NOT NULL,
-  `pi` VARCHAR(64) NULL,
-  `phs_number` VARCHAR(64) NULL,
-  `downloader` VARCHAR(255) NULL,
-  `alt_downloader` VARCHAR(255) NULL,
-  PRIMARY KEY (`id`)
-```
-
-* **centers** table holds information of each center. (However we currently do not have any data yet in this table). 
-
+* **studies** table holds information of each study, including PI, centers, data type as well as the number of received samples for `Methylation` and `Metabolomics`. 
 ```
   `id` int(3) NOT NULL AUTO_INCREMENT,
-  `name` varchar(16) NOT NULL,
-  `desc` varchar(96) DEFAULT NULL,
-  `designdesc` text,
-  `datatype` varchar(64) DEFAULT NULL,
-  PRIMARY KEY (`id`)
+  `study` VARCHAR(64) NOT NULL,
+  `pi` VARCHAR(64) NULL,
+  `datatype` VARCHAR(32) NOT NULL,
+  `center` VARCHAR(64) NOT NULL,
+  `samplereceived` int(8) NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `idx_study_datatype` (`study` ASC, `datatype` ASC)
 ```
+
