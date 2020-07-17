@@ -140,7 +140,7 @@ Please Note: The column name must match the corresponding `field_name` in **qc_a
 
 
 
-* **studies** table holds information of each study, including PI, centers, data type as well as the number of received samples for `Methylation` and `Metabolomics`. 
+* **studies** table holds information of each study, including PI, centers, data type as well as a summary of received samples for `Methylation` and `Metabolomics`. 
 ```
   `id` int(3) NOT NULL AUTO_INCREMENT,
   `study` VARCHAR(64) NOT NULL,
