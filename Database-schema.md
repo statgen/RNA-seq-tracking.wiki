@@ -13,7 +13,7 @@ Here is the base schema of the database:
   UNIQUE INDEX `file_name_UNIQUE` (`filename` ASC))
 ```
 
-* **samples** table stores samples' information 
+* **samples** table stores samples' identifying information 
 
 ```
   `id` VARCHAR(64) NOT NULL,
