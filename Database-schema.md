@@ -40,7 +40,7 @@ Here is the base schema of the database:
   PRIMARY KEY (`id`)
 ```
 
-* **qc_metrics** tables: This table holds QC values for all 83 available QC measures of each sample. Again new QC measure will need to be added **as a new columns** if become available. 
+* **qc_metrics** tables: This table holds QC values for all 83 available QC measures of each RNA-seq sample. New QC measure will need to be added **as a new columns** if become available. 
 Please Note: The column name must match the corresponding `field_name` in **qc_attributes_mapper** table.  
 
 ```
