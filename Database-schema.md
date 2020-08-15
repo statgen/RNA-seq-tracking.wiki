@@ -13,7 +13,7 @@ Here is the base schema of the database:
   UNIQUE INDEX `file_name_UNIQUE` (`filename` ASC))
 ```
 
-* **studies** table holds information of each study, including PI, centers, data type as well as a summaries of received samples for `Methylation` and `Metabolomics`. 
+* **studies** table holds information of each study, including PI, centers, data type as well as summaries of received samples for `Methylation` and `Metabolomics`. 
 ```
   `id` int(3) NOT NULL AUTO_INCREMENT,
   `study` VARCHAR(64) NOT NULL,
