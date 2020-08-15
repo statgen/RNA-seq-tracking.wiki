@@ -13,6 +13,19 @@ Here is the base schema of the database:
   UNIQUE INDEX `file_name_UNIQUE` (`filename` ASC))
 ```
 
+* **studies** table holds information of each study, including PI, centers, data type as well as a summaries of received samples for `Methylation` and `Metabolomics`. 
+```
+  `id` int(3) NOT NULL AUTO_INCREMENT,
+  `study` VARCHAR(64) NOT NULL,
+  `pi` VARCHAR(64) NULL,
+  `datatype` VARCHAR(32) NOT NULL,
+  `center` VARCHAR(64) NOT NULL,
+  `samplereceived` int(8) NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `idx_study_datatype` (`study` ASC, `datatype` ASC)
+```
+
 * **samples** table stores samples' identifying information 
 
 ```
@@ -25,26 +38,6 @@ Here is the base schema of the database:
   `good_faith_approved` VARCHAR(8) NULL DEFAULT NULL,  
   `tissue_type` VARCHAR(128) NULL DEFAULT NULL,  
   PRIMARY KEY (`id`)
-```
-
-* **qc_attributes_mapper** table contains all QC measures, which match the columns in the **qc_metrics** table. There are  currently 83 QC measures (including 4 empty ones). New QC measures will be inserted into this table **as a row** if become available. This table also holds the pre-calculated summary data. 
-
-```   
-  `id` INT(5) NOT NULL AUTO_INCREMENT,
-  `field_name` VARCHAR(64) NOT NULL,
-  `full_attribute` VARCHAR(255) NOT NULL,
-  `weight` INT(1) NOT NULL DEFAULT 1,
-  `mean` FLOAT NULL DEFAULT NULL,
-  `sd` FLOAT NULL DEFAULT NULL,
-  `min` FLOAT NULL DEFAULT NULL,
-  `25pct` FLOAT NULL DEFAULT NULL,
-  `50pct` FLOAT NULL DEFAULT NULL,
-  `75pct` FLOAT NULL DEFAULT NULL,
-  `max` FLOAT NULL DEFAULT NULL,
-  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE INDEX `extract_key_UNIQUE` (`field_name` ASC),
-  UNIQUE INDEX `description_UNIQUE` (`full_attribute` ASC))
 ```
 
 * **qc_metrics** tables: This table holds QC values for all 83 available QC measures of each sample. Again new QC measure will need to be added **as a new columns** if become available. 
@@ -139,17 +132,23 @@ Please Note: The column name must match the corresponding `field_name` in **qc_a
 ```
 
 
+* **qc_attributes_mapper** table contains all QC measures, which match the columns in the **qc_metrics** table. There are  currently 83 QC measures (including 4 empty ones). New QC measures will be inserted into this table **as a row** if become available. This table also holds the pre-calculated summary data. 
 
-* **studies** table holds information of each study, including PI, centers, data type as well as a summaries of received samples for `Methylation` and `Metabolomics`. 
-```
-  `id` int(3) NOT NULL AUTO_INCREMENT,
-  `study` VARCHAR(64) NOT NULL,
-  `pi` VARCHAR(64) NULL,
-  `datatype` VARCHAR(32) NOT NULL,
-  `center` VARCHAR(64) NOT NULL,
-  `samplereceived` int(8) NULL,
-  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+```   
+  `id` INT(5) NOT NULL AUTO_INCREMENT,
+  `field_name` VARCHAR(64) NOT NULL,
+  `full_attribute` VARCHAR(255) NOT NULL,
+  `weight` INT(1) NOT NULL DEFAULT 1,
+  `mean` FLOAT NULL DEFAULT NULL,
+  `sd` FLOAT NULL DEFAULT NULL,
+  `min` FLOAT NULL DEFAULT NULL,
+  `25pct` FLOAT NULL DEFAULT NULL,
+  `50pct` FLOAT NULL DEFAULT NULL,
+  `75pct` FLOAT NULL DEFAULT NULL,
+  `max` FLOAT NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  INDEX `idx_study_datatype` (`study` ASC, `datatype` ASC)
+  UNIQUE INDEX `extract_key_UNIQUE` (`field_name` ASC),
+  UNIQUE INDEX `description_UNIQUE` (`full_attribute` ASC))
 ```
 
