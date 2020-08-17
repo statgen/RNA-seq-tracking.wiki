@@ -41,7 +41,7 @@ Here is the base schema of the database:
 ```
 
 * **qc_metrics** table: This table holds QC values of all 83 currently available QC measures for each RNA-seq sample.
-Please note: the available QC measures could be growing, and new QC measure will need to be added **as a new columns** if become available. 
+Please note: the available QC measures can be growing, and new QC measure will need to be added **as a new columns** if become available. 
 And the column name must match the corresponding `field_name` in **qc_attributes_mapper** table.  
 
 ```
