@@ -30,7 +30,7 @@ There are currently 4 different types of source files we have received/prepared,
 1. The `init` files (file name example: `TOPMed_Burchard.init.tsv`) which contain sample identifying information.
 2. The `metrics` files (such as `TOPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`) which provide values of QC measures. 
 3. The `lookup` files. We currently do not read them, since the same information is contained in the `init` files.
-4. The `summary` table, which summaries the total samples received divided by study/center as well as data type.  
+4. The `summary` table, which summaries the total samples received by different studies/centers as well as data types.  
 
 ## The master list of source files
 
