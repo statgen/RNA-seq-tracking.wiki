@@ -25,11 +25,11 @@ define("OMICS_ADMIN_USERS", serialize(
 
 ## Source data files
 
-Currently we are processing/receiving 4 different types of source files into the database, including
+Currently we are processing 4 different types of source files into the database, including
 
 1. The `init` files (file name example: `TOPMed_Burchard.init.tsv`), which contain sample identifying information.
 2. The `metrics` files (such as `TOPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`), which provide individual level QC results. 
-3. The `lookup` files, which we currently do not read them since the same information is contained in the `init` files.
+3. The `lookup` files, which we currently do not load them since the same information is contained in the `init` files.
 4. The `summary` table, which summaries total samples received from different studies/centers as well as data types.  
 
 ## The master list of source files
