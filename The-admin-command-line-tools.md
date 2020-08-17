@@ -9,7 +9,7 @@ nhlbi: cd /var/www/omics/admin
  
 ## Permissions: 
 
-An array of the admin users is maintained in the config file that is located in `/var/www/config.php`. To grant permission to a new admin user, simply add his/her cluster username to the "OMICS_ADMIN_USERS" constant defined in the config file. 
+An array of the admin users is maintained in the config file that is located in `/var/www/config.php`. To grant permission to a new admin user, simply add his/her cluster username to the "OMICS_ADMIN_USERS" constant defined in the config file, assuming the user already has the access permission to the TOPMed machines, including `nhlbi`. 
 
 ```
 //omics whitelist for the admin command line tools located in /var/www/omics/admin/
