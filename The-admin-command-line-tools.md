@@ -99,7 +99,7 @@ The script will automatically scan the `file_queue` table and the source file di
 
 ## Pre-calculate or update QC summary data
 
-In order to speed up the performance when loading data into the front-end report, we use the pre-calculated figures stored in the database (`qc_attributes_mapper` table). When each time we load new data into `qc_metrics` table, we need to also update the pre-calculated numbers by running 
+In order to speed up the performance when loading the `RNA-seq QC metrics` table, we pre-calculated figures and store them in the database (`qc_attributes_mapper` table). When each time we load new data into `qc_metrics` table, we will also need to update the pre-calculated numbers by running 
 
 ```
 nhlbi:/var/www/omics/admin>php update_qc_summary.php
