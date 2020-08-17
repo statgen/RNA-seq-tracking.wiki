@@ -9,7 +9,7 @@ nhlbi: cd /var/www/omics/admin
  
 ## Permissions: 
 
-For better protection, not everyone who has the access to the `nhlbi` machine automatically gains the permission to run these command line tools, An array of allowed users is maintained in the config file `/var/www/config.php`. To grant permission, we will need to add the user's cluster username to the "OMICS_ADMIN_USERS" constant defined in the config using following format. 
+For better protection, not everyone who has the access to the `nhlbi` machine automatically gains the permission to run these command line tools. Instead, an array of allowed users is maintained in the config file `/var/www/config.php`. To grant permission, we will need to add the user's cluster username to the "OMICS_ADMIN_USERS" constant array defined in the config file. 
 
 ```
 //omics whitelist for the admin command line tools located in /var/www/omics/admin/
