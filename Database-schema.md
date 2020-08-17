@@ -1,6 +1,6 @@
 Here is the base schema of the database:
 
-* **file_queue** table records each source data file we have received and processed. 
+* **file_queue** table keeps each source data file we have received and processed. 
 ```
   `id` INT(4) NOT NULL AUTO_INCREMENT,
   `filename` VARCHAR(255) NOT NULL,
@@ -13,7 +13,7 @@ Here is the base schema of the database:
   UNIQUE INDEX `file_name_UNIQUE` (`filename` ASC))
 ```
 
-* **studies** table holds information of each study, including PI, centers, data type as well as summaries of received samples for `Methylation` and `Metabolomics`. 
+* **studies** table holds information of each study, including PI, centers, data type as well as total number of samples have received. 
 ```
   `id` int(3) NOT NULL AUTO_INCREMENT,
   `study` VARCHAR(64) NOT NULL,
@@ -40,7 +40,7 @@ Here is the base schema of the database:
   PRIMARY KEY (`id`)
 ```
 
-* **qc_metrics** tables: This table holds QC values for all 83 available QC measures of each RNA-seq sample. New QC measure will need to be added **as a new columns** if become available. 
+* **qc_metrics** table: This table holds QC values of the current 83 available QC measures for each RNA-seq sample. The available QC measures could be growing, so new QC measure will need to be added **as a new columns** if become available. 
 Please Note: The column name must match the corresponding `field_name` in **qc_attributes_mapper** table.  
 
 ```
@@ -132,7 +132,7 @@ Please Note: The column name must match the corresponding `field_name` in **qc_a
 ```
 
 
-* **qc_attributes_mapper** table contains all QC measures, which match the columns in the **qc_metrics** table. There are  currently 83 QC measures (including 4 empty ones). New QC measures will be inserted into this table **as a row** if become available. This table also holds the pre-calculated summary data. 
+* **qc_attributes_mapper** table contains all QC measures, which match the columns in the **qc_metrics** table. New QC measures will be inserted into this table **as a row** if become available. This table also holds the pre-calculated summary data, as well as metadata of each QC measure if needed. 
 
 ```   
   `id` INT(5) NOT NULL AUTO_INCREMENT,
