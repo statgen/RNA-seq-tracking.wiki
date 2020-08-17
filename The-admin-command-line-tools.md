@@ -23,7 +23,7 @@ define("OMICS_ADMIN_USERS", serialize(
 );
 ```
 
-## Source data file
+## Source data files
 
 There are currently 4 different types of source files we have received/prepared, including
 
