@@ -40,9 +40,9 @@ Here is the base schema of the database:
   PRIMARY KEY (`id`)
 ```
 
-* **qc_metrics** table: This table holds QC values of the current 83 available QC measures for each RNA-seq sample. 
-The available QC measures could be growing, and new QC measure will need to be added **as a new columns** if become available. 
-Please Note: The column name must match the corresponding `field_name` in **qc_attributes_mapper** table.  
+* **qc_metrics** table: This table holds QC values of all 83 currently available QC measures for each RNA-seq sample. 
+Please note: the available QC measures could be growing, and new QC measure will need to be added **as a new columns** if become available. 
+And the column name must match the corresponding `field_name` in **qc_attributes_mapper** table.  
 
 ```
   `sample_id` VARCHAR(64) NOT NULL,
@@ -133,8 +133,7 @@ Please Note: The column name must match the corresponding `field_name` in **qc_a
 ```
 
 
-* **qc_attributes_mapper** table contains all QC measures, which match the columns in the **qc_metrics** table. 
-New QC measures will be inserted into this table **as a row** if become available. This table also holds the pre-calculated summary data, as well as metadata of each QC measure when needed. 
+* **qc_attributes_mapper** (also refers to qc_measure_metadata) table contains QC measure, its metadata, as well as pre-calculated data summaries. 
 
 ```   
   `id` INT(5) NOT NULL AUTO_INCREMENT,
