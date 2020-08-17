@@ -23,6 +23,15 @@ define("OMICS_ADMIN_USERS", serialize(
 );
 ```
 
+## Source data file
+
+There are currently 4 different types of source files we have received/prepared, including
+
+1. The `init` files (file name example: `TOPMed_Burchard.init.tsv`) which contain sample identifying information.
+2. The `metrics` files (such as `TOPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`) which provide values of QC measures. 
+3. The `lookup` files. We currently do not read them, since the same information is contained in the `init` files.
+4. The `summary` table, which summaries the total samples received divided by study/center as well as data type.  
+
 ## The master list of source files
 
 A list of the source files is maintained in the **`file_queue`** table, which plays an important role of tracking all data files we processed. In order for the source data to be processed into the database, the first step is to insert the file info into the master file list using the command below
@@ -67,9 +76,8 @@ The file has been successfully removed!
 ```
 
 * **More notes**: 
-1. The `file name` convention should currently includes either `init` or `metrics`. The `init` files will be processed into the `samples` table and the `metrics` files will be inserted into the `qc_metrics` table. Good file names should look like `TOPMed_Burchard.init.tsv` and `OPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`.  
-2. The `qc_source` field is a free text description of the source of the QC information in each file, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
-3. Some studies (datasets) also have `lookup` files but we do not read them, since the same information is contained in the `init` files. 
+The `qc_source` field is a free text description of the source of the QC information in each file, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
+
 
 ## Upload the source file for processing
 
