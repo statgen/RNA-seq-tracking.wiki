@@ -34,7 +34,7 @@ Currently we are processing 4 different types of source files into the database,
 
 ## The master list of source files
 
-A list of the source files is maintained in the **`file_queue`** table, which plays an important role of tracking all data files we processed. In order for the source data to be processed into the database, the first step is to insert the file info into the master file list using the command below
+A list of the source files is maintained in the **`file_queue`** table, which plays an important role of tracking all data files we processed. In order for the source data to be processed into the database, the first step is to create an entry of each source file in the master file list using the command below
 
 * **The `filequeue` tool usage**
 ```
