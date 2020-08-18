@@ -15,7 +15,7 @@ For better protection, not everyone who has the access to the `nhlbi` machine au
 //omics whitelist for the admin command line tools located in /var/www/omics/admin/
 define("OMICS_ADMIN_USERS", serialize(
   array (
-    'username1', //eg. kevinwli
+    'username1', 
     'username2',
     'username3'
   )
