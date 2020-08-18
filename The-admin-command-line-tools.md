@@ -97,9 +97,9 @@ nhlbi:/var/www/omics/admin> php load_metrics.php
 
 The script will automatically scan the `file_queue` table and the source file directory, and then output each pending file(s) name for confirmation before it actually starts processing. The user needs to respond by typing `yes` to confirm if the data files look correct. 
 
-## Pre-calculate summarized QC metrics
+## Pre-calculate the summarized QC metrics
 
-In order to speed up the performance when loading the QC metrics table, we pre-calculate summarized QC measures and store them in the database (`qc_attributes_mapper` table). Therefore, when each time we load new QC data into the database, we will also need to run the following command 
+In order to speed up the performance when loading the QC metrics table, we pre-calculate summarized QC measures and store them in the database (`qc_attributes_mapper` table). Therefore, when each time we load new QC data into the database, we will need to re-run the following command 
 
 ```
 nhlbi:/var/www/omics/admin>php update_qc_summary.php
