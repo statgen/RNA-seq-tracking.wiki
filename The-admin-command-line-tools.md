@@ -81,7 +81,7 @@ The `qc_source` field is a free text description of the source of the QC informa
 
 ## Upload the source data files 
 
-Once the source data file(s) queue has been created, then upload the source data file(s) to the designated directory `nhlbi:/var/www/admin/src/` for processing. Either use the command line tool `scp` below to copy files across the vms or `Filezilla`, a GUI client to upload files from local machine.
+Once the source data file(s) queue has been created, then upload the source data file(s) to the designated directory `nhlbi:/var/www/admin/src/` for processing. 
 
 ```
 nhlbi:/var/www/omics/admin>scp <username>@<hostname>:<Path-To-Destination>/<filename> src/
