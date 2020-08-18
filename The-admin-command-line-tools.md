@@ -25,7 +25,7 @@ define("OMICS_ADMIN_USERS", serialize(
 
 ## Types of source data files
 
-SO far there are 4 different types of source data files for processing, including
+So far there are 4 different types of source data files for processing, including
 
 1. The `init` files (file name example: `TOPMed_Burchard.init.tsv`), which contain samples' identifying information.
 2. The `metrics` files (such as `TOPMed_Burchard_P4.RNASeQCv2.3.4_metrics.tsv`), which provide individual level QC results. 
