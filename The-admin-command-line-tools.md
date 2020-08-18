@@ -34,7 +34,7 @@ So far there are 4 different types of source data files for processing, includin
 
 ## Process source data into database
 
-The first step is to create a files queue (in the **`file_queue`** table) contains all source data files we would like to process. The table also plays an important role of tracking all data files we have processed. 
+The first step is to create a files queue (in the **`file_queue`** table) including all source data files we would like to process. The table also plays an important role of tracking all data files we have processed. 
 
 * **The `filequeue` tool usage**
 ```
