@@ -107,7 +107,7 @@ nhlbi:/var/www/omics/admin>php update_qc_summary.php
 
 Note: We can also setup a cronjob for this command whenever needed.   
 
-## Maintain the user whitelist
+## Maintain the users whitelist
 
 The Whole Genome and OMICS progress reports are sharing the same users whitelist. This whitelist used to be maintained by Kevin only but now the command is available for other admin users by running 
 
