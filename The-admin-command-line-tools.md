@@ -1,6 +1,6 @@
 ## Location
 
-The Omics data progress report has a set of backend command line tools that are located in `nhlbi:/var/www/omics/admin` directory, which provide a secure environment to process source data into the database. 
+The Omics data progress report has a set of backend command line tools that are located in `nhlbi:/var/www/omics/admin` directory, which process the source data files into the database. 
 
 ```
 ssh nhlbi.sph.umich.edu
