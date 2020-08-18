@@ -133,7 +133,7 @@ And the column name must match the corresponding `field_name` in **qc_attributes
 ```
 
 
-* **qc_attributes_mapper** (also refers to qc_measure_metadata) table contains QC measure, its metadata, as well as pre-calculated data summaries. 
+* **qc_attributes_mapper** table contains QC measure, its metadata, as well as pre-calculated data summaries. 
 
 ```   
   `id` INT(5) NOT NULL AUTO_INCREMENT,
