@@ -32,9 +32,9 @@ So far there are 4 different types of source data files for processing, includin
 3. The `lookup` files, which we currently do not load them into database since the same information is contained in the `init` files.
 4. The `summary` table, which summaries total samples received from different studies/centers as well as data types.  
 
-## The master list of source data files
+## Process source data into database
 
-A list of the source data files is maintained in the **`file_queue`** table, which plays an important role of tracking all data files we processed. In order for the source data to be processed into the database, the first step is to create an entry of each source data file in the master file list using the command below
+The first step is to create a files queue (in the **`file_queue`** table) contains all source data files we would like to process. The table also plays an important role of tracking all data files we have processed. 
 
 * **The `filequeue` tool usage**
 ```
@@ -79,9 +79,9 @@ The file has been successfully removed!
 The `qc_source` field is a free text description of the source of the QC information in each file, current values include 'sample-study-dataset', 'Broad.RNASeQC.v2.3.4', 'UW.RNASeQC.v2.3.4'.
 
 
-## Upload the source file for processing
+## Upload the source data files 
 
-Once the source data file(s) info has been created, then upload the source data file(s) to the designated directory `nhlbi:/var/www/admin/src/` for processing. Either use the command line tool `scp` below to copy files across the vms or `Filezilla`, a GUI client to upload files from local machine.
+Once the source data file(s) queue has been created, then upload the source data file(s) to the designated directory `nhlbi:/var/www/admin/src/` for processing. Either use the command line tool `scp` below to copy files across the vms or `Filezilla`, a GUI client to upload files from local machine.
 
 ```
 nhlbi:/var/www/omics/admin>scp <username>@<hostname>:<Path-To-Destination>/<filename> src/
@@ -89,17 +89,17 @@ nhlbi:/var/www/omics/admin>scp <username>@<hostname>:<Path-To-Destination>/<file
 
 ## Process the source data 
 
-Once the file info is in the master file list (`file_queue` table), and the source files have been uploaded, then run the command 
+Now we are ready to process the source data by running the command 
 
 ```
 nhlbi:/var/www/omics/admin> php load_metrics.php
 ```
 
-The script will automatically scan the `file_queue` table and the source file directory, and then output each pending file(s) name for confirmation before it starts processing. The user needs to type `Yes` to confirm if the data files look correct. 
+The script will automatically scan the `file_queue` table and the source file directory, and then output each pending file(s) name for confirmation before it actually starts processing. The user needs to respond by typing `yes` to confirm if the data files look correct. 
 
 ## Pre-calculate QC results summary
 
-In order to speed up the performance when loading the QC metrics table, we pre-calculate figures and store them in the database (`qc_attributes_mapper` table). When each time we load new QC data into `qc_metrics` table, we will also need to update the pre-calculated numbers by running 
+In order to speed up the performance when loading the QC metrics table, we pre-calculate summarized QC measures and store them in the database (`qc_attributes_mapper` table). Therefore, when each time we load new QC data into the database, we will also need to run the following command 
 
 ```
 nhlbi:/var/www/omics/admin>php update_qc_summary.php
