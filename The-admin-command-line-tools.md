@@ -53,7 +53,7 @@ Example commands:
   php filequeue.php -l
 ```
 
-* **To insert a new file**
+* **To insert a new source data file**
 ```
 nhlbi:/var/www/omics/admin> php filequeue.php --add "a_test.init.tsv" "UW.RNASeQC.v2.3.4" "2020-05-12"
 
