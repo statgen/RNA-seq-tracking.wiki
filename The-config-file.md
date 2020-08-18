@@ -24,9 +24,9 @@ define('REDIRECT_URI_OMICS', 'http://nhlbi.sph.umich.edu/omics');
 ```
 define("OMICS_ADMIN_USERS", serialize(
   array (
-    'kevinwli',
-    'tblackw',
-    'albertvs'
+    'username1',
+    'username2',
+    'username3'
   )
  )
 );
