@@ -32,9 +32,9 @@ Currently we are processing 4 different types of source files into the database,
 3. The `lookup` files, which we currently do not load them since the same information is contained in the `init` files.
 4. The `summary` table, which summaries total samples received from different studies/centers as well as data types.  
 
-## The master list of source files
+## The master list of source data files
 
-A list of the source files is maintained in the **`file_queue`** table, which plays an important role of tracking all data files we processed. In order for the source data to be processed into the database, the first step is to create an entry of each source file in the master file list using the command below
+A list of the source data files is maintained in the **`file_queue`** table, which plays an important role of tracking all data files we processed. In order for the source data to be processed into the database, the first step is to create an entry of each source data file in the master file list using the command below
 
 * **The `filequeue` tool usage**
 ```
