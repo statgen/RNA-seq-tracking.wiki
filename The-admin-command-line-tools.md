@@ -95,11 +95,11 @@ Once the file info is in the master file list (`file_queue` table), and the sour
 nhlbi:/var/www/omics/admin> php load_metrics.php
 ```
 
-The script will automatically scan the `file_queue` table and the source file directory, and then output each pending file(s) name for confirmation before it starts processing. Or it will alert `No pending file has been found in the file_queue table!` if no pending data found.  
+The script will automatically scan the `file_queue` table and the source file directory, and then output each pending file(s) name for confirmation before it starts processing. The user needs to type `Yes` to confirm if the data files look correct. 
 
-## Pre-calculate or update QC summary data
+## Pre-calculate QC results summary
 
-In order to speed up the performance when loading the `RNA-seq QC metrics` table, we pre-calculated figures and store them in the database (`qc_attributes_mapper` table). When each time we load new data into `qc_metrics` table, we will also need to update the pre-calculated numbers by running 
+In order to speed up the performance when loading the QC metrics table, we pre-calculate figures and store them in the database (`qc_attributes_mapper` table). When each time we load new QC data into `qc_metrics` table, we will also need to update the pre-calculated numbers by running 
 
 ```
 nhlbi:/var/www/omics/admin>php update_qc_summary.php
@@ -109,7 +109,7 @@ Note: We can also setup a cronjob for this command whenever needed.
 
 ## Maintain the user whitelist
 
-The Whole Genome and OMICS progress reports are sharing the same users whitelist. This whitelist used to be maintained by Kevin only but now the command is available for other admin users as well by running 
+The Whole Genome and OMICS progress reports are sharing the same users whitelist. This whitelist used to be maintained by Kevin only but now the command is available for other admin users by running 
 
 * **The tool usage/options**
 
