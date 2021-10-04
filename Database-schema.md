@@ -130,6 +130,10 @@ And the column name must match the corresponding `field_name` in **qc_attributes
   `median_of_transcript_coverage_cv` FLOAT NULL DEFAULT NULL,
   `median_exon_cv` FLOAT NULL DEFAULT NULL,
   `exon_cv_mad` FLOAT NULL DEFAULT NULL,  
+  `fragment_gc_content_mean` FLOAT NULL DEFAULT NULL,
+  `fragment_gc_content_std` FLOAT NULL DEFAULT NULL,
+  `fragment_gc_content_skewness` FLOAT NULL DEFAULT NULL,
+  `fragment_gc_content_kurtosis` FLOAT NULL DEFAULT NULL,
   PRIMARY KEY (`sample_id`))
 ```
 
