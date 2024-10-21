@@ -18,6 +18,7 @@ Here is the base schema of the database:
   `id` int(3) NOT NULL AUTO_INCREMENT,
   `study` VARCHAR(64) NOT NULL,
   `study_id` VARCHAR(64) NOT NULL,
+  `phs` VARCHAR(64) NULL,
   `pi` VARCHAR(64) NULL,
   `datatype` VARCHAR(32) NOT NULL,
   `center` VARCHAR(64) NOT NULL,
