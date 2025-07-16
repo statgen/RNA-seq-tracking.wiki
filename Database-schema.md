@@ -38,7 +38,8 @@ Here is the base schema of the database:
   `investigator_id` VARCHAR(128) NULL DEFAULT NULL,  
   `family_id` VARCHAR(128) NULL DEFAULT NULL,  
   `good_faith_approved` VARCHAR(8) NULL DEFAULT NULL,  
-  `tissue_type` VARCHAR(128) NULL DEFAULT NULL,  
+  `tissue_type` VARCHAR(128) NULL DEFAULT NULL,
+  `arrival_date` datetime  
   PRIMARY KEY (`id`)
 ```
 
