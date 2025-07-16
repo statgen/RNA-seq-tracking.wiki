@@ -39,7 +39,7 @@ Here is the base schema of the database:
   `family_id` VARCHAR(128) NULL DEFAULT NULL,  
   `good_faith_approved` VARCHAR(8) NULL DEFAULT NULL,  
   `tissue_type` VARCHAR(128) NULL DEFAULT NULL,
-  `arrival_date` datetime  
+  `arrival_date` datetime NOT NULL, 
   PRIMARY KEY (`id`)
 ```
 
